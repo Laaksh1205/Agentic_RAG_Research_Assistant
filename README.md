@@ -6,7 +6,9 @@ A conversational AI assistant for students and researchers to upload, explore, a
 
 ## Project Description
 
-Papeer is a Retrieval-Augmented Generation (RAG) application built with LangGraph, LangChain, and Streamlit. Users upload research papers (PDF, TXT, Markdown, web URL, or ArXiv ID) into isolated sessions, then ask questions about them. The system routes each query intelligently — answering directly from paper content, searching the web for current developments, or verifying whether a claim from a paper has been superseded by newer research.
+Papeer is a Retrieval-Augmented Generation (RAG) application built with LangGraph, LangChain, FastAPI, and a custom single-page frontend. Users upload research papers (PDF, TXT, Markdown, web URL, or ArXiv ID) into isolated sessions, then ask questions about them. The system routes each query intelligently — answering directly from paper content, searching the web for current developments, or verifying whether a claim from a paper has been superseded by newer research.
+
+The retrieval pipeline uses **HyDE** (Hypothetical Document Embedding), **hybrid BM25 + dense search** (Qdrant RRF), and a **cross-encoder re-ranker** (ms-marco MiniLM). Answers include **inline numbered citations** linking each fact to its source paper.
 
 ---
 
@@ -23,7 +25,8 @@ Papeer is a Retrieval-Augmented Generation (RAG) application built with LangGrap
 
 | Feature | Description |
 |---|---|
-| **Paper Q&A** | Ask questions about uploaded papers; the system retrieves relevant chunks and generates grounded answers |
+| **Paper Q&A** | Ask questions about uploaded papers; the system retrieves relevant chunks and generates grounded answers with inline numbered citations [1] [2] |
+| **Inline Citation Tracking** | Every retrieved answer maps facts to source papers with [1] [2] style inline citations and a **Sources:** footer — citations are tracked in graph state |
 | **Claim Verification** | Ask the assistant to verify a claim — it searches the web and ArXiv to determine if the claim is current or superseded, and returns links to newer papers if applicable |
 | **Web Search** | For questions about current developments or explicit search requests, live Tavily results are incorporated |
 | **Direct Answers** | General knowledge questions are answered without retrieval or web calls |
@@ -32,7 +35,7 @@ Papeer is a Retrieval-Augmented Generation (RAG) application built with LangGrap
 | **Auto Session Naming** | Session titles are automatically generated (3–5 words) from the first message using the LLM |
 | **Multiple Paper Sources** | Load papers via file upload (PDF, TXT, MD), web URL, or ArXiv ID/title search |
 | **Graph State Inspector** | Each assistant turn exposes an expandable JSON view of the LangGraph state for debugging |
-| **Streaming Responses** | Assistant responses stream token-by-token with a cursor animation |
+| **Streaming Responses** | Assistant responses stream token-by-token via Server-Sent Events with a live cursor animation |
 
 ---
 
@@ -72,13 +75,20 @@ Papeer uses [uv](https://github.com/astral-sh/uv) for dependency management.
 git clone <repo-url>
 cd rag-papeer-project
 
-# Install all dependencies
+# Install all dependencies (first run downloads BM25 + cross-encoder models ~45 MB)
 uv sync
 
 # Copy the example env file and fill in your keys
 cp .env.example .env
 
-# Run the Streamlit app
+# ── Primary: FastAPI + browser UI (recommended) ──────────────────────────────
+uv run python main.py
+# → http://localhost:8000
+
+# or with hot-reload during development:
+uv run uvicorn main:app --reload --port 8000
+
+# ── Legacy: Streamlit interface ───────────────────────────────────────────────
 uv run streamlit run app.py
 ```
 
@@ -104,6 +114,7 @@ All keys are loaded from a `.env` file in the project root via `python-dotenv`.
 | `TAVILY_API_KEY` | Web search for current developments and claim verification | [tavily.com](https://tavily.com) |
 | `QDRANT_URL` | Qdrant Cloud endpoint for the vector store | [cloud.qdrant.io](https://cloud.qdrant.io) |
 | `QDRANT_API_KEY` | Authentication for Qdrant Cloud | [cloud.qdrant.io](https://cloud.qdrant.io) |
+| `LANGCHAIN_API_KEY` *(optional)* | LangSmith observability — traces every LLM call and graph node | [smith.langchain.com](https://smith.langchain.com) |
 
 `.env` file format:
 ```env
@@ -111,6 +122,11 @@ OPENAI_API_KEY=sk-...
 TAVILY_API_KEY=tvly-...
 QDRANT_URL=https://your-cluster.qdrant.io
 QDRANT_API_KEY=your-qdrant-api-key
+
+# Optional: enable LangSmith tracing
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=ls_...
+LANGCHAIN_PROJECT=papeer-rag
 ```
 
 ---
@@ -159,6 +175,25 @@ User Query
 | **Temp file cleanup** | Uploaded files are written to a temp path, processed, then deleted regardless of success or failure |
 | **Async evaluation** | The evaluation pipeline uses throttled concurrency (3 workers, 5 s throttle) to stay within API rate limits |
 | **ArXiv reliability** | Claim verification uses two targeted Tavily searches (general web + `site:arxiv.org`) instead of the `arxiv` Python library, which had reliability issues |
+| **Score-threshold retrieval** | `search()` retrieves `2k` candidates with cosine similarity scores and discards chunks below `RELEVANCE_THRESHOLD=0.30` — reduces contextually irrelevant noise in retrieved passages |
+
+---
+
+## Observability
+
+Papeer integrates with [LangSmith](https://smith.langchain.com) for full trace visibility across every LangGraph node, LLM call, and tool invocation.
+
+To enable:
+1. Get a free API key at [smith.langchain.com](https://smith.langchain.com)
+2. Set the following in your `.env`:
+   ```env
+   LANGCHAIN_TRACING_V2=true
+   LANGCHAIN_API_KEY=ls_...
+   LANGCHAIN_PROJECT=papeer-rag
+   ```
+3. Run the app normally — all traces appear in the LangSmith dashboard under the `papeer-rag` project
+
+Each graph run produces a named trace with spans for: **Router**, **Agent**, **RelevancyCheck**, **QueryRewrite**, **VerifyClaim**, and **GenerateAnswer** — making it straightforward to identify latency bottlenecks and trace failure cases.
 
 ---
 
@@ -197,5 +232,37 @@ uv run python evaluate.py
 ```
 
 - On first run, synthetic golden test cases are generated from `documents/Openclaw_Research_Report.pdf` and cached to `goldens.json`
-- Results are written to `eval_results.json` with per-test metric scores, pass/fail status, and failure reasons
+- Results are written to `eval_results.json` with per-test metric scores, pass/fail status, failure reasons, and case type (`synthetic` / `manual`)
 - Subsequent runs reuse cached goldens unless `goldens.json` is deleted
+
+### Test Case Coverage
+
+| Type | Count | What It Tests |
+|---|---|---|
+| **Synthetic** (LLM-generated) | 10 | Factual Q&A across 5 document contexts, 2 goldens each |
+| **Manual — out of scope** | 2 | Graceful fallback when answer is not in papers |
+| **Manual — partial scope** | 1 | System acknowledges gaps (e.g. no CVE IDs) rather than hallucinating |
+| **Manual — multi-chunk synthesis** | 1 | Aggregating facts across three or more report sections |
+| **Manual — specific detail** | 1 | Precision retrieval of a narrow fact (VPS cost range) |
+| **Total** | **15** | |
+
+### Results (Baseline — Dense-Only Retrieval)
+
+> [!NOTE]
+> Results below are from the initial dense-only retrieval baseline (before hybrid BM25+dense search
+> and cross-encoder re-ranking were added). Re-run `uv run python evaluate.py` to see updated scores.
+
+| Metric | Avg Score | Pass Rate | Threshold |
+|---|---|---|---|
+| Contextual Precision | **0.98** | 9 / 9 ✅ | 0.7 |
+| Contextual Recall | **1.00** | 9 / 9 ✅ | 0.7 |
+| Contextual Relevancy | **0.55** | 4 / 9 ⚠️ | 0.7 |
+| Answer Relevancy | **0.99** | 9 / 9 ✅ | 0.7 |
+| Faithfulness | **0.98** | 9 / 9 ✅ | 0.7 |
+
+**Contextual Relevancy was the primary gap.** The system retrieved factually accurate chunks (Precision 0.98, Recall 1.00) and generated grounded answers (Faithfulness 0.98), but a large share of retrieved passages were topically adjacent rather than directly on-topic — evident in scores as low as 0.09 on broad multi-section documents.
+
+**Root cause:** plain cosine-similarity retrieval (`k=4`) has no keyword-overlap signal, so queries with specific terminology miss the most relevant chunks in favour of semantically near-by noise. This is addressed by:
+1. **Hybrid BM25 + dense retrieval** — Qdrant RRF requires both keyword overlap (BM25) and semantic similarity (dense); passages must satisfy both signals.
+2. **Cross-encoder re-ranking** — all candidates are re-scored by a joint query-document model (ms-marco MiniLM) that demotes false positives.
+

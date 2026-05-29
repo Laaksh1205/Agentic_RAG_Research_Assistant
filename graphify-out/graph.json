@@ -1,0 +1,3704 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "hyperedge_isolated_multi_session_qdrant_architecture",
+        "label": "Isolated Multi-Session Qdrant Architecture",
+        "nodes": [
+          "backend_vector_store_get_collection_name",
+          "backend_vector_store_get_vectorstore",
+          "rag_papeer_project_readme_session_isolation",
+          "rag_papeer_project_qdrant_login_steps_endpoint_url"
+        ],
+        "relation": "participate_in",
+        "confidence": "INFERRED",
+        "confidence_score": 0.95,
+        "source_file": "backend/vector_store.py"
+      },
+      {
+        "id": "hyperedge_langgraph_agentic_decision_routing_workflow",
+        "label": "LangGraph Agentic Decision Routing Workflow",
+        "nodes": [
+          "backend_rag_graph_router_node",
+          "backend_rag_graph_retrieve_from_vectorstore",
+          "backend_rag_graph_web_search",
+          "backend_rag_graph_relevancy_check_node",
+          "backend_rag_graph_query_rewrite_node",
+          "backend_rag_graph_verify_claim_node",
+          "backend_rag_graph_generate_answer_node",
+          "rag_papeer_project_graph_decision_flow"
+        ],
+        "relation": "form",
+        "confidence": "INFERRED",
+        "confidence_score": 0.95,
+        "source_file": "backend/rag_graph.py"
+      },
+      {
+        "id": "hyperedge_openclaw_case_study",
+        "label": "OpenClaw (Moltbot) Case Study and Security Audit",
+        "nodes": [
+          "documents_openclaw_research_report_trademark_dispute",
+          "documents_openclaw_research_report_plaintext_secrets",
+          "documents_openclaw_research_report_security_vulnerabilities",
+          "documents_openclaw_research_report_rebranding_timeline"
+        ],
+        "relation": "form",
+        "confidence": "INFERRED",
+        "confidence_score": 0.95,
+        "source_file": "documents/Openclaw_Research_Report.pdf"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "app.py",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L1",
+      "id": "app_py",
+      "community": 3,
+      "norm_label": "app.py"
+    },
+    {
+      "label": "get_graph()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L20",
+      "id": "rag_papeer_project_app_get_graph",
+      "community": 3,
+      "norm_label": "get_graph()"
+    },
+    {
+      "label": "load_sessions()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L28",
+      "id": "rag_papeer_project_app_load_sessions",
+      "community": 3,
+      "norm_label": "load_sessions()"
+    },
+    {
+      "label": "save_sessions()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L35",
+      "id": "rag_papeer_project_app_save_sessions",
+      "community": 3,
+      "norm_label": "save_sessions()"
+    },
+    {
+      "label": "_serialize_state()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L39",
+      "id": "rag_papeer_project_app_serialize_state",
+      "community": 3,
+      "norm_label": "_serialize_state()"
+    },
+    {
+      "label": "generate_session_name()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L64",
+      "id": "rag_papeer_project_app_generate_session_name",
+      "community": 3,
+      "norm_label": "generate_session_name()"
+    },
+    {
+      "label": "maybe_rename_session()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L84",
+      "id": "rag_papeer_project_app_maybe_rename_session",
+      "community": 3,
+      "norm_label": "maybe_rename_session()"
+    },
+    {
+      "label": "create_session()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L93",
+      "id": "rag_papeer_project_app_create_session",
+      "community": 3,
+      "norm_label": "create_session()"
+    },
+    {
+      "label": "load_session_chats()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L107",
+      "id": "rag_papeer_project_app_load_session_chats",
+      "community": 3,
+      "norm_label": "load_session_chats()"
+    },
+    {
+      "label": "switch_session()",
+      "file_type": "code",
+      "source_file": "app.py",
+      "source_location": "L128",
+      "id": "rag_papeer_project_app_switch_session",
+      "community": 3,
+      "norm_label": "switch_session()"
+    },
+    {
+      "label": "evaluate.py",
+      "file_type": "code",
+      "source_file": "evaluate.py",
+      "source_location": "L1",
+      "id": "evaluate_py",
+      "community": 5,
+      "norm_label": "evaluate.py"
+    },
+    {
+      "label": "generate_goldens()",
+      "file_type": "code",
+      "source_file": "evaluate.py",
+      "source_location": "L116",
+      "id": "rag_papeer_project_evaluate_generate_goldens",
+      "community": 5,
+      "norm_label": "generate_goldens()"
+    },
+    {
+      "label": "load_goldens()",
+      "file_type": "code",
+      "source_file": "evaluate.py",
+      "source_location": "L135",
+      "id": "rag_papeer_project_evaluate_load_goldens",
+      "community": 5,
+      "norm_label": "load_goldens()"
+    },
+    {
+      "label": "run_rag_query()",
+      "file_type": "code",
+      "source_file": "evaluate.py",
+      "source_location": "L139",
+      "id": "rag_papeer_project_evaluate_run_rag_query",
+      "community": 5,
+      "norm_label": "run_rag_query()"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "evaluate.py",
+      "source_location": "L168",
+      "id": "rag_papeer_project_evaluate_main",
+      "community": 5,
+      "norm_label": "main()"
+    },
+    {
+      "label": "Invoke the RAG graph and return (answer, retrieval_context_chunks).",
+      "file_type": "rationale",
+      "source_file": "evaluate.py",
+      "source_location": "L140",
+      "id": "rag_papeer_project_evaluate_rationale_140",
+      "community": 5,
+      "norm_label": "invoke the rag graph and return (answer, retrieval_context_chunks)."
+    },
+    {
+      "label": "main.py",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L1",
+      "id": "main_py",
+      "community": 7,
+      "norm_label": "main.py"
+    },
+    {
+      "label": "_load_sessions()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L60",
+      "id": "rag_papeer_project_main_load_sessions",
+      "community": 7,
+      "norm_label": "_load_sessions()"
+    },
+    {
+      "label": "_save_sessions()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L67",
+      "id": "rag_papeer_project_main_save_sessions",
+      "community": 7,
+      "norm_label": "_save_sessions()"
+    },
+    {
+      "label": "_generate_session_name()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L71",
+      "id": "rag_papeer_project_main_generate_session_name",
+      "community": 7,
+      "norm_label": "_generate_session_name()"
+    },
+    {
+      "label": "_build_initial_state()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L89",
+      "id": "rag_papeer_project_main_build_initial_state",
+      "community": 7,
+      "norm_label": "_build_initial_state()"
+    },
+    {
+      "label": "serve_ui()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L110",
+      "id": "rag_papeer_project_main_serve_ui",
+      "community": 7,
+      "norm_label": "serve_ui()"
+    },
+    {
+      "label": "list_sessions()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L117",
+      "id": "rag_papeer_project_main_list_sessions",
+      "community": 7,
+      "norm_label": "list_sessions()"
+    },
+    {
+      "label": "create_session()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L123",
+      "id": "rag_papeer_project_main_create_session",
+      "community": 7,
+      "norm_label": "create_session()"
+    },
+    {
+      "label": "get_papers()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L139",
+      "id": "rag_papeer_project_main_get_papers",
+      "community": 7,
+      "norm_label": "get_papers()"
+    },
+    {
+      "label": "upload_paper()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L147",
+      "id": "rag_papeer_project_main_upload_paper",
+      "community": 0,
+      "norm_label": "upload_paper()"
+    },
+    {
+      "label": "ChatRequest",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L194",
+      "id": "rag_papeer_project_main_chatrequest",
+      "community": 7,
+      "norm_label": "chatrequest"
+    },
+    {
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "basemodel",
+      "community": 1,
+      "norm_label": "basemodel"
+    },
+    {
+      "label": "chat()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L200",
+      "id": "rag_papeer_project_main_chat",
+      "community": 7,
+      "norm_label": "chat()"
+    },
+    {
+      "label": "BtwRequest",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L264",
+      "id": "rag_papeer_project_main_btwrequest",
+      "community": 7,
+      "norm_label": "btwrequest"
+    },
+    {
+      "label": "btw_endpoint()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L269",
+      "id": "rag_papeer_project_main_btw_endpoint",
+      "community": 7,
+      "norm_label": "btw_endpoint()"
+    },
+    {
+      "label": "get_history()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L296",
+      "id": "rag_papeer_project_main_get_history",
+      "community": 7,
+      "norm_label": "get_history()"
+    },
+    {
+      "label": "Papeer \u2014 FastAPI backend  (v0.2)  Start:     uv run python main.py     # or with",
+      "file_type": "rationale",
+      "source_file": "main.py",
+      "source_location": "L1",
+      "id": "rag_papeer_project_main_rationale_1",
+      "community": 7,
+      "norm_label": "papeer \u2014 fastapi backend  (v0.2)  start:     uv run python main.py     # or with"
+    },
+    {
+      "label": "Ingest a paper from a file upload, a URL, or an ArXiv ID / title query.",
+      "file_type": "rationale",
+      "source_file": "main.py",
+      "source_location": "L154",
+      "id": "rag_papeer_project_main_rationale_154",
+      "community": 0,
+      "norm_label": "ingest a paper from a file upload, a url, or an arxiv id / title query."
+    },
+    {
+      "label": "Returns a Server-Sent Event stream. Event types:      - `session_name`  \u2013 fired",
+      "file_type": "rationale",
+      "source_file": "main.py",
+      "source_location": "L201",
+      "id": "rag_papeer_project_main_rationale_201",
+      "community": 7,
+      "norm_label": "returns a server-sent event stream. event types:      - `session_name`  \u2013 fired"
+    },
+    {
+      "label": "Stream a web-searched answer for an off-topic question without saving it.",
+      "file_type": "rationale",
+      "source_file": "main.py",
+      "source_location": "L270",
+      "id": "rag_papeer_project_main_rationale_270",
+      "community": 7,
+      "norm_label": "stream a web-searched answer for an off-topic question without saving it."
+    },
+    {
+      "label": "Returns the conversation history from the SQLite LangGraph checkpointer.",
+      "file_type": "rationale",
+      "source_file": "main.py",
+      "source_location": "L297",
+      "id": "rag_papeer_project_main_rationale_297",
+      "community": 7,
+      "norm_label": "returns the conversation history from the sqlite langgraph checkpointer."
+    },
+    {
+      "label": "btw_handler.py",
+      "file_type": "code",
+      "source_file": "backend/btw_handler.py",
+      "source_location": "L1",
+      "id": "backend_btw_handler_py",
+      "community": 4,
+      "norm_label": "btw_handler.py"
+    },
+    {
+      "label": "handle_btw()",
+      "file_type": "code",
+      "source_file": "backend/btw_handler.py",
+      "source_location": "L16",
+      "id": "backend_btw_handler_handle_btw",
+      "community": 4,
+      "norm_label": "handle_btw()"
+    },
+    {
+      "label": "Off-topic side channel \u2014 never touches the vector store or checkpointer.",
+      "file_type": "rationale",
+      "source_file": "backend/btw_handler.py",
+      "source_location": "L17",
+      "id": "backend_btw_handler_rationale_17",
+      "community": 4,
+      "norm_label": "off-topic side channel \u2014 never touches the vector store or checkpointer."
+    },
+    {
+      "label": "models.py",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L1",
+      "id": "backend_models_py",
+      "community": 1,
+      "norm_label": "models.py"
+    },
+    {
+      "label": "BtwRouteDecision",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L6",
+      "id": "backend_models_btwroutedecision",
+      "community": 1,
+      "norm_label": "btwroutedecision"
+    },
+    {
+      "label": "RouterDecision",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L10",
+      "id": "backend_models_routerdecision",
+      "community": 1,
+      "norm_label": "routerdecision"
+    },
+    {
+      "label": "RelevancyDecision",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L14",
+      "id": "backend_models_relevancydecision",
+      "community": 1,
+      "norm_label": "relevancydecision"
+    },
+    {
+      "label": "SupersedingPaper",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L19",
+      "id": "backend_models_supersedingpaper",
+      "community": 1,
+      "norm_label": "supersedingpaper"
+    },
+    {
+      "label": "ClaimVerificationResult",
+      "file_type": "code",
+      "source_file": "backend/models.py",
+      "source_location": "L25",
+      "id": "backend_models_claimverificationresult",
+      "community": 1,
+      "norm_label": "claimverificationresult"
+    },
+    {
+      "label": "paper_loader.py",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L1",
+      "id": "backend_paper_loader_py",
+      "community": 0,
+      "norm_label": "paper_loader.py"
+    },
+    {
+      "label": "_stamp_title()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L24",
+      "id": "backend_paper_loader_stamp_title",
+      "community": 0,
+      "norm_label": "_stamp_title()"
+    },
+    {
+      "label": "load_pdf()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L30",
+      "id": "backend_paper_loader_load_pdf",
+      "community": 0,
+      "norm_label": "load_pdf()"
+    },
+    {
+      "label": "load_text()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L35",
+      "id": "backend_paper_loader_load_text",
+      "community": 0,
+      "norm_label": "load_text()"
+    },
+    {
+      "label": "load_markdown()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L40",
+      "id": "backend_paper_loader_load_markdown",
+      "community": 0,
+      "norm_label": "load_markdown()"
+    },
+    {
+      "label": "load_webpage()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L45",
+      "id": "backend_paper_loader_load_webpage",
+      "community": 0,
+      "norm_label": "load_webpage()"
+    },
+    {
+      "label": "_extract_arxiv_id()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L51",
+      "id": "backend_paper_loader_extract_arxiv_id",
+      "community": 0,
+      "norm_label": "_extract_arxiv_id()"
+    },
+    {
+      "label": "_arxiv_api_lookup()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L59",
+      "id": "backend_paper_loader_arxiv_api_lookup",
+      "community": 0,
+      "norm_label": "_arxiv_api_lookup()"
+    },
+    {
+      "label": "_arxiv_search()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L68",
+      "id": "backend_paper_loader_arxiv_search",
+      "community": 0,
+      "norm_label": "_arxiv_search()"
+    },
+    {
+      "label": "_load_arxiv_by_id()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L81",
+      "id": "backend_paper_loader_load_arxiv_by_id",
+      "community": 0,
+      "norm_label": "_load_arxiv_by_id()"
+    },
+    {
+      "label": "load_arxiv()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L101",
+      "id": "backend_paper_loader_load_arxiv",
+      "community": 0,
+      "norm_label": "load_arxiv()"
+    },
+    {
+      "label": "load_document()",
+      "file_type": "code",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L106",
+      "id": "backend_paper_loader_load_document",
+      "community": 0,
+      "norm_label": "load_document()"
+    },
+    {
+      "label": "Return bare ArXiv ID (no version suffix) if one appears in the query.",
+      "file_type": "rationale",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L52",
+      "id": "backend_paper_loader_rationale_52",
+      "community": 0,
+      "norm_label": "return bare arxiv id (no version suffix) if one appears in the query."
+    },
+    {
+      "label": "Fetch paper title by ID from the ArXiv Atom API.",
+      "file_type": "rationale",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L60",
+      "id": "backend_paper_loader_rationale_60",
+      "community": 0,
+      "norm_label": "fetch paper title by id from the arxiv atom api."
+    },
+    {
+      "label": "Search ArXiv Atom API by title phrase and return the top result's bare paper ID.",
+      "file_type": "rationale",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L69",
+      "id": "backend_paper_loader_rationale_69",
+      "community": 0,
+      "norm_label": "search arxiv atom api by title phrase and return the top result's bare paper id."
+    },
+    {
+      "label": "Download and chunk an ArXiv paper PDF by its bare ID.",
+      "file_type": "rationale",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L82",
+      "id": "backend_paper_loader_rationale_82",
+      "community": 0,
+      "norm_label": "download and chunk an arxiv paper pdf by its bare id."
+    },
+    {
+      "label": "Dispatch to the appropriate loader based on URL prefix or file extension.",
+      "file_type": "rationale",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L107",
+      "id": "backend_paper_loader_rationale_107",
+      "community": 0,
+      "norm_label": "dispatch to the appropriate loader based on url prefix or file extension."
+    },
+    {
+      "label": "rag_graph.py",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L1",
+      "id": "backend_rag_graph_py",
+      "community": 1,
+      "norm_label": "rag_graph.py"
+    },
+    {
+      "label": "serialize_state()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L33",
+      "id": "backend_rag_graph_serialize_state",
+      "community": 1,
+      "norm_label": "serialize_state()"
+    },
+    {
+      "label": "RAGState",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L68",
+      "id": "backend_rag_graph_ragstate",
+      "community": 1,
+      "norm_label": "ragstate"
+    },
+    {
+      "label": "MessagesState",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "messagesstate",
+      "community": 1,
+      "norm_label": "messagesstate"
+    },
+    {
+      "label": "router_node()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L113",
+      "id": "backend_rag_graph_router_node",
+      "community": 1,
+      "norm_label": "router_node()"
+    },
+    {
+      "label": "RetrieverInput",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L121",
+      "id": "backend_rag_graph_retrieverinput",
+      "community": 1,
+      "norm_label": "retrieverinput"
+    },
+    {
+      "label": "WebSearchInput",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L126",
+      "id": "backend_rag_graph_websearchinput",
+      "community": 1,
+      "norm_label": "websearchinput"
+    },
+    {
+      "label": "retrieve_from_vectorstore()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L134",
+      "id": "backend_rag_graph_retrieve_from_vectorstore",
+      "community": 11,
+      "norm_label": "retrieve_from_vectorstore()"
+    },
+    {
+      "label": "web_search()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L153",
+      "id": "backend_rag_graph_web_search",
+      "community": 6,
+      "norm_label": "web_search()"
+    },
+    {
+      "label": "agent_node()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L228",
+      "id": "backend_rag_graph_agent_node",
+      "community": 1,
+      "norm_label": "agent_node()"
+    },
+    {
+      "label": "relevancy_check_node()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L244",
+      "id": "backend_rag_graph_relevancy_check_node",
+      "community": 1,
+      "norm_label": "relevancy_check_node()"
+    },
+    {
+      "label": "query_rewrite_node()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L262",
+      "id": "backend_rag_graph_query_rewrite_node",
+      "community": 4,
+      "norm_label": "query_rewrite_node()"
+    },
+    {
+      "label": "verify_claim_node()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L297",
+      "id": "backend_rag_graph_verify_claim_node",
+      "community": 4,
+      "norm_label": "verify_claim_node()"
+    },
+    {
+      "label": "generate_answer_node()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L350",
+      "id": "backend_rag_graph_generate_answer_node",
+      "community": 1,
+      "norm_label": "generate_answer_node()"
+    },
+    {
+      "label": "route_query()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L444",
+      "id": "backend_rag_graph_route_query",
+      "community": 1,
+      "norm_label": "route_query()"
+    },
+    {
+      "label": "agent_routing()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L448",
+      "id": "backend_rag_graph_agent_routing",
+      "community": 1,
+      "norm_label": "agent_routing()"
+    },
+    {
+      "label": "after_relevancy_routing()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L460",
+      "id": "backend_rag_graph_after_relevancy_routing",
+      "community": 1,
+      "norm_label": "after_relevancy_routing()"
+    },
+    {
+      "label": "build_graph()",
+      "file_type": "code",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L468",
+      "id": "backend_rag_graph_build_graph",
+      "community": 3,
+      "norm_label": "build_graph()"
+    },
+    {
+      "label": "Convert a RAGState values dict to a JSON-serialisable snapshot.      Truncates",
+      "file_type": "rationale",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L34",
+      "id": "backend_rag_graph_rationale_34",
+      "community": 1,
+      "norm_label": "convert a ragstate values dict to a json-serialisable snapshot.      truncates"
+    },
+    {
+      "label": "Search the uploaded research paper vector store for relevant passages.",
+      "file_type": "rationale",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L141",
+      "id": "backend_rag_graph_rationale_141",
+      "community": 11,
+      "norm_label": "search the uploaded research paper vector store for relevant passages."
+    },
+    {
+      "label": "Search the web for current or supplementary information using Tavily.",
+      "file_type": "rationale",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L159",
+      "id": "backend_rag_graph_rationale_159",
+      "community": 6,
+      "norm_label": "search the web for current or supplementary information using tavily."
+    },
+    {
+      "label": "vector_store.py",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L1",
+      "id": "backend_vector_store_py",
+      "community": 2,
+      "norm_label": "vector_store.py"
+    },
+    {
+      "label": "get_collection_name()",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L68",
+      "id": "backend_vector_store_get_collection_name",
+      "community": 2,
+      "norm_label": "get_collection_name()"
+    },
+    {
+      "label": "_is_hybrid_collection()",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L72",
+      "id": "backend_vector_store_is_hybrid_collection",
+      "community": 2,
+      "norm_label": "_is_hybrid_collection()"
+    },
+    {
+      "label": "_generate_hypothetical_document()",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L93",
+      "id": "backend_vector_store_generate_hypothetical_document",
+      "community": 2,
+      "norm_label": "_generate_hypothetical_document()"
+    },
+    {
+      "label": "get_vectorstore()",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L110",
+      "id": "backend_vector_store_get_vectorstore",
+      "community": 2,
+      "norm_label": "get_vectorstore()"
+    },
+    {
+      "label": "add_paper()",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L154",
+      "id": "backend_vector_store_add_paper",
+      "community": 2,
+      "norm_label": "add_paper()"
+    },
+    {
+      "label": "list_papers()",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L158",
+      "id": "backend_vector_store_list_papers",
+      "community": 2,
+      "norm_label": "list_papers()"
+    },
+    {
+      "label": "search()",
+      "file_type": "code",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L182",
+      "id": "backend_vector_store_search",
+      "community": 2,
+      "norm_label": "search()"
+    },
+    {
+      "label": "Return True if the session collection has sparse-vector support (hybrid mode).",
+      "file_type": "rationale",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L73",
+      "id": "backend_vector_store_rationale_73",
+      "community": 2,
+      "norm_label": "return true if the session collection has sparse-vector support (hybrid mode)."
+    },
+    {
+      "label": "HyDE Stage 0: generate a short academic passage that hypothetically answers the",
+      "file_type": "rationale",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L94",
+      "id": "backend_vector_store_rationale_94",
+      "community": 2,
+      "norm_label": "hyde stage 0: generate a short academic passage that hypothetically answers the"
+    },
+    {
+      "label": "Return the QdrantVectorStore for this session, creating the collection if needed",
+      "file_type": "rationale",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L111",
+      "id": "backend_vector_store_rationale_111",
+      "community": 2,
+      "norm_label": "return the qdrantvectorstore for this session, creating the collection if needed"
+    },
+    {
+      "label": "Four-stage retrieval pipeline: HyDE \u2192 hybrid retrieval \u2192 score filter \u2192 re-rank.",
+      "file_type": "rationale",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L183",
+      "id": "backend_vector_store_rationale_183",
+      "community": 2,
+      "norm_label": "four-stage retrieval pipeline: hyde \u2192 hybrid retrieval \u2192 score filter \u2192 re-rank."
+    },
+    {
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "backend/__init__.py",
+      "source_location": "L1",
+      "id": "backend_init_py",
+      "community": 8,
+      "norm_label": "__init__.py"
+    },
+    {
+      "label": "DOCKER_GUIDE.md",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L1",
+      "id": "docker_guide_md",
+      "community": 9,
+      "norm_label": "docker_guide.md"
+    },
+    {
+      "label": "Docker Deployment Guide",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L1",
+      "id": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "community": 9,
+      "norm_label": "docker deployment guide"
+    },
+    {
+      "label": "Step 1 \u2014 Build the image",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L7",
+      "id": "rag_papeer_project_docker_guide_step_1_build_the_image",
+      "community": 9,
+      "norm_label": "step 1 \u2014 build the image"
+    },
+    {
+      "label": "code:bash (docker build -t <your-image-name> .)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L9",
+      "id": "rag_papeer_project_docker_guide_codeblock_1",
+      "community": 9,
+      "norm_label": "code:bash (docker build -t <your-image-name> .)"
+    },
+    {
+      "label": "code:bash (docker build -t rag-paper-app .)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L14",
+      "id": "rag_papeer_project_docker_guide_codeblock_2",
+      "community": 9,
+      "norm_label": "code:bash (docker build -t rag-paper-app .)"
+    },
+    {
+      "label": "Step 2 \u2014 Log in to Docker Hub",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L20",
+      "id": "rag_papeer_project_docker_guide_step_2_log_in_to_docker_hub",
+      "community": 9,
+      "norm_label": "step 2 \u2014 log in to docker hub"
+    },
+    {
+      "label": "code:bash (docker login)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L22",
+      "id": "rag_papeer_project_docker_guide_codeblock_3",
+      "community": 9,
+      "norm_label": "code:bash (docker login)"
+    },
+    {
+      "label": "Step 3 \u2014 Tag the image for Docker Hub",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L30",
+      "id": "rag_papeer_project_docker_guide_step_3_tag_the_image_for_docker_hub",
+      "community": 9,
+      "norm_label": "step 3 \u2014 tag the image for docker hub"
+    },
+    {
+      "label": "code:bash (docker tag <your-image-name> <your-dockerhub-username>/<your)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L32",
+      "id": "rag_papeer_project_docker_guide_codeblock_4",
+      "community": 9,
+      "norm_label": "code:bash (docker tag <your-image-name> <your-dockerhub-username>/<your)"
+    },
+    {
+      "label": "code:bash (docker tag rag-paper-app john/rag-paper-app:latest)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L37",
+      "id": "rag_papeer_project_docker_guide_codeblock_5",
+      "community": 9,
+      "norm_label": "code:bash (docker tag rag-paper-app john/rag-paper-app:latest)"
+    },
+    {
+      "label": "Step 4 \u2014 Push to Docker Hub",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L43",
+      "id": "rag_papeer_project_docker_guide_step_4_push_to_docker_hub",
+      "community": 9,
+      "norm_label": "step 4 \u2014 push to docker hub"
+    },
+    {
+      "label": "code:bash (docker push <your-dockerhub-username>/<your-image-name>:<tag)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L45",
+      "id": "rag_papeer_project_docker_guide_codeblock_6",
+      "community": 9,
+      "norm_label": "code:bash (docker push <your-dockerhub-username>/<your-image-name>:<tag)"
+    },
+    {
+      "label": "code:bash (docker push john/rag-paper-app:latest)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L50",
+      "id": "rag_papeer_project_docker_guide_codeblock_7",
+      "community": 9,
+      "norm_label": "code:bash (docker push john/rag-paper-app:latest)"
+    },
+    {
+      "label": "Step 5 \u2014 On EC2: Pull and run the container",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L56",
+      "id": "rag_papeer_project_docker_guide_step_5_on_ec2_pull_and_run_the_container",
+      "community": 9,
+      "norm_label": "step 5 \u2014 on ec2: pull and run the container"
+    },
+    {
+      "label": "code:bash (# Pull the image)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L60",
+      "id": "rag_papeer_project_docker_guide_codeblock_8",
+      "community": 9,
+      "norm_label": "code:bash (# pull the image)"
+    },
+    {
+      "label": "Accessing the app",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L79",
+      "id": "rag_papeer_project_docker_guide_accessing_the_app",
+      "community": 9,
+      "norm_label": "accessing the app"
+    },
+    {
+      "label": "code:block9 (http://<your-ec2-public-ip>:8501)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L83",
+      "id": "rag_papeer_project_docker_guide_codeblock_9",
+      "community": 9,
+      "norm_label": "code:block9 (http://<your-ec2-public-ip>:8501)"
+    },
+    {
+      "label": "Useful commands",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L91",
+      "id": "rag_papeer_project_docker_guide_useful_commands",
+      "community": 9,
+      "norm_label": "useful commands"
+    },
+    {
+      "label": "code:bash (# View running containers)",
+      "file_type": "document",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L93",
+      "id": "rag_papeer_project_docker_guide_codeblock_10",
+      "community": 9,
+      "norm_label": "code:bash (# view running containers)"
+    },
+    {
+      "label": "qdrant_login_steps.md",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L1",
+      "id": "qdrant_login_steps_md",
+      "community": 10,
+      "norm_label": "qdrant_login_steps.md"
+    },
+    {
+      "label": "How to Login to Qdrant Cloud (Free Tier) and Get Your Credentials",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L1",
+      "id": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials",
+      "community": 10,
+      "norm_label": "how to login to qdrant cloud (free tier) and get your credentials"
+    },
+    {
+      "label": "Step 1: Create an Account",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L3",
+      "id": "rag_papeer_project_qdrant_login_steps_step_1_create_an_account",
+      "community": 10,
+      "norm_label": "step 1: create an account"
+    },
+    {
+      "label": "Step 2: Create a Free Cluster",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L11",
+      "id": "rag_papeer_project_qdrant_login_steps_step_2_create_a_free_cluster",
+      "community": 10,
+      "norm_label": "step 2: create a free cluster"
+    },
+    {
+      "label": "Step 3: Find Your Endpoint URL",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L24",
+      "id": "rag_papeer_project_qdrant_login_steps_step_3_find_your_endpoint_url",
+      "community": 10,
+      "norm_label": "step 3: find your endpoint url"
+    },
+    {
+      "label": "code:block1 (https://xxxx-xxxx-xxxx.us-east-1-0.aws.cloud.qdrant.io:6333)",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L29",
+      "id": "rag_papeer_project_qdrant_login_steps_codeblock_1",
+      "community": 10,
+      "norm_label": "code:block1 (https://xxxx-xxxx-xxxx.us-east-1-0.aws.cloud.qdrant.io:6333)"
+    },
+    {
+      "label": "Step 4: Get Your API Key",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L36",
+      "id": "rag_papeer_project_qdrant_login_steps_step_4_get_your_api_key",
+      "community": 10,
+      "norm_label": "step 4: get your api key"
+    },
+    {
+      "label": "Step 5: Add to Your `.env` File",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L48",
+      "id": "rag_papeer_project_qdrant_login_steps_step_5_add_to_your_env_file",
+      "community": 10,
+      "norm_label": "step 5: add to your `.env` file"
+    },
+    {
+      "label": "code:env (QDRANT_URL=https://xxxx-xxxx-xxxx.us-east-1-0.aws.cloud.qdra)",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L52",
+      "id": "rag_papeer_project_qdrant_login_steps_codeblock_2",
+      "community": 10,
+      "norm_label": "code:env (qdrant_url=https://xxxx-xxxx-xxxx.us-east-1-0.aws.cloud.qdra)"
+    },
+    {
+      "label": "Quick Summary",
+      "file_type": "document",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L59",
+      "id": "rag_papeer_project_qdrant_login_steps_quick_summary",
+      "community": 10,
+      "norm_label": "quick summary"
+    },
+    {
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L1",
+      "community": 7,
+      "norm_label": "main()",
+      "id": "rag_papeer_project_main_main"
+    },
+    {
+      "label": "Search the uploaded research paper vector store for relevant passages.",
+      "file_type": "rationale",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L109",
+      "community": 11,
+      "norm_label": "search the uploaded research paper vector store for relevant passages.",
+      "id": "backend_rag_graph_rationale_109"
+    },
+    {
+      "label": "Search the web for current or supplementary information using Tavily.",
+      "file_type": "rationale",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L127",
+      "community": 6,
+      "norm_label": "search the web for current or supplementary information using tavily.",
+      "id": "backend_rag_graph_rationale_127"
+    },
+    {
+      "label": "Return True if the session collection has sparse-vector support (hybrid mode).",
+      "file_type": "rationale",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L62",
+      "community": 2,
+      "norm_label": "return true if the session collection has sparse-vector support (hybrid mode).",
+      "id": "backend_vector_store_rationale_62"
+    },
+    {
+      "label": "Return the QdrantVectorStore for this session, creating the collection if needed",
+      "file_type": "rationale",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L85",
+      "community": 2,
+      "norm_label": "return the qdrantvectorstore for this session, creating the collection if needed",
+      "id": "backend_vector_store_rationale_85"
+    },
+    {
+      "label": "Three-stage retrieval pipeline: hybrid retrieval \u2192 score filter \u2192 cross-encoder",
+      "file_type": "rationale",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L157",
+      "community": 2,
+      "norm_label": "three-stage retrieval pipeline: hybrid retrieval \u2192 score filter \u2192 cross-encoder",
+      "id": "backend_vector_store_rationale_157"
+    },
+    {
+      "label": "Search the uploaded research paper vector store for relevant passages.",
+      "file_type": "rationale",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L102",
+      "community": 11,
+      "norm_label": "search the uploaded research paper vector store for relevant passages.",
+      "id": "backend_rag_graph_rationale_102"
+    },
+    {
+      "label": "Search the web for current or supplementary information using Tavily.",
+      "file_type": "rationale",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L120",
+      "community": 6,
+      "norm_label": "search the web for current or supplementary information using tavily.",
+      "id": "backend_rag_graph_rationale_120"
+    },
+    {
+      "label": "README.md",
+      "file_type": "paper",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "readme.md",
+      "id": "readme_md"
+    },
+    {
+      "label": "Claim Verification Flow",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "claim verification flow",
+      "id": "rag_papeer_project_readme_claim_verification"
+    },
+    {
+      "label": "Off-topic Side Channel (/btw)",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "off-topic side channel (/btw)",
+      "id": "rag_papeer_project_readme_btw_command"
+    },
+    {
+      "label": "Embedding Cache",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "embedding cache",
+      "id": "rag_papeer_project_readme_embedding_cache"
+    },
+    {
+      "label": "Session Isolation",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "session isolation",
+      "id": "rag_papeer_project_readme_session_isolation"
+    },
+    {
+      "label": "Query Rewrite Limit",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 4,
+      "norm_label": "query rewrite limit",
+      "id": "rag_papeer_project_readme_query_rewrite_limit"
+    },
+    {
+      "label": "EC2 Deployment",
+      "file_type": "concept",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 9,
+      "norm_label": "ec2 deployment",
+      "id": "rag_papeer_project_docker_guide_ec2_deployment"
+    },
+    {
+      "label": "Streamlit Port 8501",
+      "file_type": "concept",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 9,
+      "norm_label": "streamlit port 8501",
+      "id": "rag_papeer_project_docker_guide_port_8501"
+    },
+    {
+      "label": "docker_install_on_AWS.txt",
+      "file_type": "document",
+      "source_file": "docker_install_on_AWS.txt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 9,
+      "norm_label": "docker_install_on_aws.txt",
+      "id": "docker_install_on_aws_txt"
+    },
+    {
+      "label": "Ubuntu Docker Engine Setup",
+      "file_type": "concept",
+      "source_file": "docker_install_on_AWS.txt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 9,
+      "norm_label": "ubuntu docker engine setup",
+      "id": "rag_papeer_project_docker_install_on_aws_ubuntu_setup"
+    },
+    {
+      "label": "Qdrant Free Tier Cluster",
+      "file_type": "concept",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 10,
+      "norm_label": "qdrant free tier cluster",
+      "id": "rag_papeer_project_qdrant_login_steps_free_cluster"
+    },
+    {
+      "label": "Qdrant Endpoint & API Key Configuration",
+      "file_type": "concept",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 10,
+      "norm_label": "qdrant endpoint & api key configuration",
+      "id": "rag_papeer_project_qdrant_login_steps_endpoint_url"
+    },
+    {
+      "label": "Openclaw_Research_Report.pdf",
+      "file_type": "paper",
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 5,
+      "norm_label": "openclaw_research_report.pdf",
+      "id": "documents_openclaw_research_report_pdf"
+    },
+    {
+      "label": "Anthropic Trademark Dispute",
+      "file_type": "concept",
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 5,
+      "norm_label": "anthropic trademark dispute",
+      "id": "documents_openclaw_research_report_trademark_dispute"
+    },
+    {
+      "label": "Plaintext Secrets Storage Vulnerability",
+      "file_type": "concept",
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 5,
+      "norm_label": "plaintext secrets storage vulnerability",
+      "id": "documents_openclaw_research_report_plaintext_secrets"
+    },
+    {
+      "label": "Rebranding Timeline (Clawdbot -> Moltbot -> OpenClaw)",
+      "file_type": "concept",
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 5,
+      "norm_label": "rebranding timeline (clawdbot -> moltbot -> openclaw)",
+      "id": "documents_openclaw_research_report_rebranding_timeline"
+    },
+    {
+      "label": "Arbitrary Code Execution Risk",
+      "file_type": "concept",
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 5,
+      "norm_label": "arbitrary code execution risk",
+      "id": "documents_openclaw_research_report_security_vulnerabilities"
+    },
+    {
+      "label": "graph.png",
+      "file_type": "image",
+      "source_file": "graph.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 3,
+      "norm_label": "graph.png",
+      "id": "graph_png"
+    },
+    {
+      "label": "RAG Graph Visual Flow",
+      "file_type": "concept",
+      "source_file": "graph.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 3,
+      "norm_label": "rag graph visual flow",
+      "id": "rag_papeer_project_graph_decision_flow"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_get_graph"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_load_sessions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_save_sessions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_serialize_state"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_generate_session_name"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_maybe_rename_session"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_create_session"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_load_session_chats"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L128",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_py",
+      "target": "rag_papeer_project_app_switch_session"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_docker_guide_port_8501",
+      "target": "app_py"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "rag_papeer_project_app_get_graph",
+      "target": "backend_rag_graph_build_graph"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L90",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_app_maybe_rename_session",
+      "target": "rag_papeer_project_app_save_sessions"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_app_create_session",
+      "target": "rag_papeer_project_app_save_sessions"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_app_maybe_rename_session",
+      "target": "rag_papeer_project_app_generate_session_name"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app.py",
+      "source_location": "L131",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_app_switch_session",
+      "target": "rag_papeer_project_app_load_session_chats"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "evaluate_py",
+      "target": "rag_papeer_project_evaluate_generate_goldens"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "evaluate_py",
+      "target": "rag_papeer_project_evaluate_load_goldens"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "evaluate_py",
+      "target": "rag_papeer_project_evaluate_run_rag_query"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "evaluate_py",
+      "target": "rag_papeer_project_evaluate_main"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_evaluate_main",
+      "target": "rag_papeer_project_evaluate_generate_goldens"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "evaluate.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_evaluate_generate_goldens",
+      "target": "documents_openclaw_research_report_pdf"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L80",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_evaluate_main",
+      "target": "rag_papeer_project_evaluate_load_goldens"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L99",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_evaluate_main",
+      "target": "rag_papeer_project_evaluate_run_rag_query"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "evaluate.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_evaluate_rationale_140",
+      "target": "rag_papeer_project_evaluate_run_rag_query"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "evaluate.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "source": "rag_papeer_project_evaluate_main",
+      "target": "backend_paper_loader_load_document"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "evaluate.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "rag_papeer_project_evaluate_main",
+      "target": "backend_rag_graph_build_graph"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "evaluate.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "rag_papeer_project_evaluate_main",
+      "target": "backend_vector_store_add_paper"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_load_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_save_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_generate_session_name",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_build_initial_state",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L110",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_serve_ui",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_list_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_create_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L139",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_get_papers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_upload_paper",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_chatrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L200",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_chat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L264",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_btwrequest",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L269",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_btw_endpoint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L296",
+      "weight": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_get_history",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_rationale_1",
+      "target": "main_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "main_py",
+      "target": "rag_papeer_project_main_main"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L118",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_list_sessions",
+      "target": "rag_papeer_project_main_load_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_create_session",
+      "target": "rag_papeer_project_main_load_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L209",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_chat",
+      "target": "rag_papeer_project_main_load_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L132",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_create_session",
+      "target": "rag_papeer_project_main_save_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_chat",
+      "target": "rag_papeer_project_main_save_sessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L215",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_chat",
+      "target": "rag_papeer_project_main_generate_session_name",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L222",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_chat",
+      "target": "rag_papeer_project_main_build_initial_state",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "main.py",
+      "source_location": "L141",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_get_papers",
+      "target": "backend_vector_store_list_papers"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L154",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_rationale_154",
+      "target": "rag_papeer_project_main_upload_paper",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "main.py",
+      "source_location": "L163",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_upload_paper",
+      "target": "backend_paper_loader_load_document"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "main.py",
+      "source_location": "L166",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_upload_paper",
+      "target": "backend_vector_store_add_paper"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "main.py",
+      "source_location": "L173",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_upload_paper",
+      "target": "backend_paper_loader_load_webpage"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "main.py",
+      "source_location": "L179",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_upload_paper",
+      "target": "backend_paper_loader_load_arxiv"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L194",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_chatrequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L264",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_btwrequest",
+      "target": "basemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_btwroutedecision",
+      "target": "basemodel"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_routerdecision",
+      "target": "basemodel"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_relevancydecision",
+      "target": "basemodel"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_supersedingpaper",
+      "target": "basemodel"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_claimverificationresult",
+      "target": "basemodel"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_retrieverinput",
+      "target": "basemodel"
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_websearchinput",
+      "target": "basemodel"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L201",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_rationale_201",
+      "target": "rag_papeer_project_main_chat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L270",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_rationale_270",
+      "target": "rag_papeer_project_main_btw_endpoint",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L297",
+      "weight": 1.0,
+      "source": "rag_papeer_project_main_rationale_297",
+      "target": "rag_papeer_project_main_get_history",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/btw_handler.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_btw_handler_py",
+      "target": "backend_btw_handler_handle_btw"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/btw_handler.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_btw_handler_rationale_17",
+      "target": "backend_btw_handler_handle_btw"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_readme_btw_command",
+      "target": "backend_btw_handler_handle_btw"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_btwroutedecision"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_routerdecision"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_relevancydecision"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_supersedingpaper"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/models.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_models_py",
+      "target": "backend_models_claimverificationresult"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_ragstate",
+      "target": "backend_models_routerdecision"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_retrieverinput",
+      "target": "backend_models_routerdecision"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_websearchinput",
+      "target": "backend_models_routerdecision"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_ragstate",
+      "target": "backend_models_relevancydecision"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_retrieverinput",
+      "target": "backend_models_relevancydecision"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_websearchinput",
+      "target": "backend_models_relevancydecision"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_ragstate",
+      "target": "backend_models_claimverificationresult"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_retrieverinput",
+      "target": "backend_models_claimverificationresult"
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "confidence_score": 0.5,
+      "source": "backend_rag_graph_websearchinput",
+      "target": "backend_models_claimverificationresult"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_stamp_title"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_load_pdf"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_load_text"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_load_markdown"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_load_webpage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_extract_arxiv_id"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_arxiv_api_lookup"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_arxiv_search"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_load_arxiv_by_id"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_load_arxiv"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_py",
+      "target": "backend_paper_loader_load_document"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_pdf",
+      "target": "backend_paper_loader_stamp_title"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_text",
+      "target": "backend_paper_loader_stamp_title"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_markdown",
+      "target": "backend_paper_loader_stamp_title"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_webpage",
+      "target": "backend_paper_loader_stamp_title"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_arxiv_by_id",
+      "target": "backend_paper_loader_stamp_title"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_document",
+      "target": "backend_paper_loader_load_pdf"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_document",
+      "target": "backend_paper_loader_load_text"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L116",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_document",
+      "target": "backend_paper_loader_load_markdown"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_document",
+      "target": "backend_paper_loader_load_webpage"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_arxiv",
+      "target": "backend_paper_loader_extract_arxiv_id"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_rationale_52",
+      "target": "backend_paper_loader_extract_arxiv_id"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_arxiv_by_id",
+      "target": "backend_paper_loader_arxiv_api_lookup"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_rationale_60",
+      "target": "backend_paper_loader_arxiv_api_lookup"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_arxiv",
+      "target": "backend_paper_loader_arxiv_search"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_rationale_69",
+      "target": "backend_paper_loader_arxiv_search"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L103",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_load_arxiv",
+      "target": "backend_paper_loader_load_arxiv_by_id"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_rationale_82",
+      "target": "backend_paper_loader_load_arxiv_by_id"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/paper_loader.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_paper_loader_rationale_107",
+      "target": "backend_paper_loader_load_document"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_serialize_state",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_ragstate"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L74",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_router_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_retrieverinput"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_websearchinput"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L95",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_retrieve_from_vectorstore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_web_search"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L188",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_agent_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L203",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_relevancy_check_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L220",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_query_rewrite_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L254",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_verify_claim_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L306",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_generate_answer_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L364",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_route_query"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L368",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_agent_routing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L380",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_after_relevancy_routing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L388",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_py",
+      "target": "backend_rag_graph_build_graph"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "backend_rag_graph_rationale_34",
+      "target": "backend_rag_graph_serialize_state",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_ragstate",
+      "target": "messagesstate"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L141",
+      "weight": 1.0,
+      "source": "backend_rag_graph_rationale_141",
+      "target": "backend_rag_graph_retrieve_from_vectorstore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_rationale_109",
+      "target": "backend_rag_graph_retrieve_from_vectorstore"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_rationale_102",
+      "target": "backend_rag_graph_retrieve_from_vectorstore"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L159",
+      "weight": 1.0,
+      "source": "backend_rag_graph_rationale_159",
+      "target": "backend_rag_graph_web_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_rationale_127",
+      "target": "backend_rag_graph_web_search"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/rag_graph.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_rag_graph_rationale_120",
+      "target": "backend_rag_graph_web_search"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_readme_query_rewrite_limit",
+      "target": "backend_rag_graph_query_rewrite_node"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_readme_claim_verification",
+      "target": "backend_rag_graph_verify_claim_node"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "graph.png",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_graph_decision_flow",
+      "target": "backend_rag_graph_build_graph"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_py",
+      "target": "backend_vector_store_get_collection_name"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_py",
+      "target": "backend_vector_store_is_hybrid_collection"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "backend_vector_store_py",
+      "target": "backend_vector_store_generate_hypothetical_document",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_py",
+      "target": "backend_vector_store_get_vectorstore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_py",
+      "target": "backend_vector_store_add_paper"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_py",
+      "target": "backend_vector_store_list_papers"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_py",
+      "target": "backend_vector_store_search"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "qdrant_login_steps.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_endpoint_url",
+      "target": "backend_vector_store_py"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_is_hybrid_collection",
+      "target": "backend_vector_store_get_collection_name"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_get_vectorstore",
+      "target": "backend_vector_store_get_collection_name"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_list_papers",
+      "target": "backend_vector_store_get_collection_name"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_readme_session_isolation",
+      "target": "backend_vector_store_get_collection_name"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_get_vectorstore",
+      "target": "backend_vector_store_is_hybrid_collection"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L178",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_search",
+      "target": "backend_vector_store_is_hybrid_collection"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "backend_vector_store_rationale_73",
+      "target": "backend_vector_store_is_hybrid_collection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_rationale_62",
+      "target": "backend_vector_store_is_hybrid_collection"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L205",
+      "weight": 1.0,
+      "source": "backend_vector_store_search",
+      "target": "backend_vector_store_generate_hypothetical_document",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "backend_vector_store_rationale_94",
+      "target": "backend_vector_store_generate_hypothetical_document",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_add_paper",
+      "target": "backend_vector_store_get_vectorstore"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L88",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_search",
+      "target": "backend_vector_store_get_vectorstore"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "backend_vector_store_rationale_111",
+      "target": "backend_vector_store_get_vectorstore",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_rationale_85",
+      "target": "backend_vector_store_get_vectorstore"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_readme_embedding_cache",
+      "target": "backend_vector_store_get_vectorstore"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L183",
+      "weight": 1.0,
+      "source": "backend_vector_store_rationale_183",
+      "target": "backend_vector_store_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L157",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_rationale_157",
+      "target": "backend_vector_store_search"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/vector_store.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "backend_vector_store_rationale_94",
+      "target": "backend_vector_store_search"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docker_guide_md",
+      "target": "rag_papeer_project_docker_guide_docker_deployment_guide"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "docker_guide_md",
+      "target": "rag_papeer_project_docker_guide_ec2_deployment"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "docker_guide_md",
+      "target": "rag_papeer_project_docker_guide_port_8501"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "target": "rag_papeer_project_docker_guide_step_1_build_the_image"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "target": "rag_papeer_project_docker_guide_step_2_log_in_to_docker_hub"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "target": "rag_papeer_project_docker_guide_step_3_tag_the_image_for_docker_hub"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "target": "rag_papeer_project_docker_guide_step_4_push_to_docker_hub"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L56",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "target": "rag_papeer_project_docker_guide_step_5_on_ec2_pull_and_run_the_container"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "target": "rag_papeer_project_docker_guide_accessing_the_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L91",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_docker_deployment_guide",
+      "target": "rag_papeer_project_docker_guide_useful_commands"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_1_build_the_image",
+      "target": "rag_papeer_project_docker_guide_codeblock_1"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_1_build_the_image",
+      "target": "rag_papeer_project_docker_guide_codeblock_2"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_2_log_in_to_docker_hub",
+      "target": "rag_papeer_project_docker_guide_codeblock_3"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_3_tag_the_image_for_docker_hub",
+      "target": "rag_papeer_project_docker_guide_codeblock_4"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_3_tag_the_image_for_docker_hub",
+      "target": "rag_papeer_project_docker_guide_codeblock_5"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_4_push_to_docker_hub",
+      "target": "rag_papeer_project_docker_guide_codeblock_6"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L50",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_4_push_to_docker_hub",
+      "target": "rag_papeer_project_docker_guide_codeblock_7"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_step_5_on_ec2_pull_and_run_the_container",
+      "target": "rag_papeer_project_docker_guide_codeblock_8"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L83",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_accessing_the_app",
+      "target": "rag_papeer_project_docker_guide_codeblock_9"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_docker_guide_useful_commands",
+      "target": "rag_papeer_project_docker_guide_codeblock_10"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "qdrant_login_steps_md",
+      "target": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "qdrant_login_steps.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "qdrant_login_steps_md",
+      "target": "rag_papeer_project_qdrant_login_steps_free_cluster"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "qdrant_login_steps.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "qdrant_login_steps_md",
+      "target": "rag_papeer_project_qdrant_login_steps_endpoint_url"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials",
+      "target": "rag_papeer_project_qdrant_login_steps_step_1_create_an_account"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials",
+      "target": "rag_papeer_project_qdrant_login_steps_step_2_create_a_free_cluster"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials",
+      "target": "rag_papeer_project_qdrant_login_steps_step_3_find_your_endpoint_url"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials",
+      "target": "rag_papeer_project_qdrant_login_steps_step_4_get_your_api_key"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials",
+      "target": "rag_papeer_project_qdrant_login_steps_step_5_add_to_your_env_file"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L59",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_how_to_login_to_qdrant_cloud_free_tier_and_get_your_credentials",
+      "target": "rag_papeer_project_qdrant_login_steps_quick_summary"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_step_3_find_your_endpoint_url",
+      "target": "rag_papeer_project_qdrant_login_steps_codeblock_1"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "qdrant_login_steps.md",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "rag_papeer_project_qdrant_login_steps_step_5_add_to_your_env_file",
+      "target": "rag_papeer_project_qdrant_login_steps_codeblock_2"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "readme_md",
+      "target": "rag_papeer_project_readme_claim_verification"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "readme_md",
+      "target": "rag_papeer_project_readme_btw_command"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "readme_md",
+      "target": "rag_papeer_project_readme_embedding_cache"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "readme_md",
+      "target": "rag_papeer_project_readme_session_isolation"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "readme_md",
+      "target": "rag_papeer_project_readme_query_rewrite_limit"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "DOCKER_GUIDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "rag_papeer_project_docker_guide_ec2_deployment",
+      "target": "rag_papeer_project_docker_install_on_aws_ubuntu_setup"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docker_install_on_AWS.txt",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "docker_install_on_aws_txt",
+      "target": "rag_papeer_project_docker_install_on_aws_ubuntu_setup"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "documents_openclaw_research_report_pdf",
+      "target": "documents_openclaw_research_report_trademark_dispute"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "documents_openclaw_research_report_pdf",
+      "target": "documents_openclaw_research_report_plaintext_secrets"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "documents_openclaw_research_report_pdf",
+      "target": "documents_openclaw_research_report_rebranding_timeline"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "documents/Openclaw_Research_Report.pdf",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "documents_openclaw_research_report_pdf",
+      "target": "documents_openclaw_research_report_security_vulnerabilities"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "graph.png",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "graph_png",
+      "target": "rag_papeer_project_graph_decision_flow"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "hyperedge_isolated_multi_session_qdrant_architecture",
+      "label": "Isolated Multi-Session Qdrant Architecture",
+      "nodes": [
+        "backend_vector_store_get_collection_name",
+        "backend_vector_store_get_vectorstore",
+        "rag_papeer_project_readme_session_isolation",
+        "rag_papeer_project_qdrant_login_steps_endpoint_url"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/vector_store.py"
+    },
+    {
+      "id": "hyperedge_langgraph_agentic_decision_routing_workflow",
+      "label": "LangGraph Agentic Decision Routing Workflow",
+      "nodes": [
+        "backend_rag_graph_router_node",
+        "backend_rag_graph_retrieve_from_vectorstore",
+        "backend_rag_graph_web_search",
+        "backend_rag_graph_relevancy_check_node",
+        "backend_rag_graph_query_rewrite_node",
+        "backend_rag_graph_verify_claim_node",
+        "backend_rag_graph_generate_answer_node",
+        "rag_papeer_project_graph_decision_flow"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/rag_graph.py"
+    },
+    {
+      "id": "hyperedge_openclaw_case_study",
+      "label": "OpenClaw (Moltbot) Case Study and Security Audit",
+      "nodes": [
+        "documents_openclaw_research_report_trademark_dispute",
+        "documents_openclaw_research_report_plaintext_secrets",
+        "documents_openclaw_research_report_security_vulnerabilities",
+        "documents_openclaw_research_report_rebranding_timeline"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "documents/Openclaw_Research_Report.pdf"
+    }
+  ],
+  "built_at_commit": "dc8b46765be36c11529ba5ed6a8270fb3c7c2511"
+}

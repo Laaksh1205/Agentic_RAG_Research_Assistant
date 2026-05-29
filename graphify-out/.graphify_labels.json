@@ -1,0 +1,14 @@
+{
+  "0": "Multi-Source Paper Loaders & ArXiv Parsing",
+  "1": "LangGraph RAG Workflow & Decision Routing",
+  "2": "Multi-Session Qdrant Vector Store & /btw Sidebar",
+  "3": "Streamlit User Interface & State Management",
+  "4": "Pydantic Models & State Schemas",
+  "5": "DeepEval Evaluation & OpenClaw Security Case Study",
+  "6": "Docker Deployment & AWS EC2 Infrastructure",
+  "7": "Application Entry Point (main.py)",
+  "8": "Backend Package Initialization (__init__.py)",
+  "9": "Community 9",
+  "10": "Community 10",
+  "11": "Community 11"
+}

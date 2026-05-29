@@ -1,0 +1,70 @@
+{
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\app.py": {
+    "mtime": 1779234455.2478151,
+    "hash": "d313ea7344c6caeaa5fd2eb916c7c304"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\evaluate.py": {
+    "mtime": 1780012358.8517296,
+    "hash": "f0f447b89ef4b6cd10b24674d53a894c"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\main.py": {
+    "mtime": 1780027932.0013156,
+    "hash": "1c67842c123faa9dd18ebce7785da152"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\backend\\btw_handler.py": {
+    "mtime": 1779234455.255281,
+    "hash": "70097ab3fd57766138d74280ee06f8b2"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\backend\\models.py": {
+    "mtime": 1779234455.2581837,
+    "hash": "5a972d0bf6b0ff284bec76ae791f0b43"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\backend\\paper_loader.py": {
+    "mtime": 1779234455.2605276,
+    "hash": "8c7dac4e08515a42e8130572fef5e01f"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\backend\\rag_graph.py": {
+    "mtime": 1780027812.6645665,
+    "hash": "b1cd7dff07a4be2b86bb806f0fabb26a"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\backend\\vector_store.py": {
+    "mtime": 1780027861.6621406,
+    "hash": "488ab4039ce07ecadde16873a9b77b68"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\backend\\__init__.py": {
+    "mtime": 1779234455.251036,
+    "hash": "81051bcc2cf1bedf378224b0a93e2877"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\DOCKER_GUIDE.md": {
+    "mtime": 1779234455.229662,
+    "hash": "36effc440b2e66551e054132adc3fe8e"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\docker_install_on_AWS.txt": {
+    "mtime": 1779234455.2708302,
+    "hash": "462ba9cfe978eeca9b686db620aed6ad"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\qdrant_login_steps.md": {
+    "mtime": 1779234455.3186152,
+    "hash": "4f6b3552425bd704caa4cf973b733b97"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\requirements.txt": {
+    "mtime": 1779234455.3221664,
+    "hash": "9a9b4e91a6d3dd53967ec9175b1f76ce"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\frontend\\index.html": {
+    "mtime": 1780028077.8487809,
+    "hash": "2a8c18e32ed330109bbc505a4067a02d"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\README.md": {
+    "mtime": 1780028189.9594514,
+    "hash": "b84ead198e24a5ac1f0d73915961f6ed"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\documents\\Openclaw_Research_Report.pdf": {
+    "mtime": 1779234455.2982385,
+    "hash": "24da7cfe607a6b524a63ca60f1586452"
+  },
+  "C:\\Projects\\RAG_Projects\\rag-papeer-project\\graph.png": {
+    "mtime": 1779234455.3117533,
+    "hash": "7a3c6bacf8098b9b3b80a128e916cebe"
+  }
+}

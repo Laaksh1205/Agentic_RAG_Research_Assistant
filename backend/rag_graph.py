@@ -10,11 +10,12 @@ from langchain_core.documents import Document
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.tools import InjectedToolCallId, tool
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, MessagesState, StateGraph
 from langgraph.prebuilt import InjectedState, ToolNode, tools_condition
 from langgraph.types import Command
+from langsmith import traceable
 from pydantic import BaseModel, Field
 from tavily import TavilyClient
 
@@ -23,7 +24,43 @@ from backend.vector_store import search as vs_search
 
 load_dotenv()
 
-llm = ChatOpenAI(model="gpt-5.4-mini")
+# Assign all LangSmith traces to the "papeer-rag" project by default.
+# Override by setting LANGCHAIN_PROJECT in .env.
+# Tracing is activated by setting LANGCHAIN_TRACING_V2=true in .env.
+os.environ.setdefault("LANGCHAIN_PROJECT", "papeer-rag")
+
+
+def serialize_state(values: dict) -> dict:
+    """Convert a RAGState values dict to a JSON-serialisable snapshot.
+
+    Truncates message content and document chunks for readability.
+    Exported for use by both the Streamlit and FastAPI frontends.
+    """
+    out: dict = {}
+    for k, v in values.items():
+        if k == "messages":
+            out[k] = [
+                {
+                    "type": type(m).__name__,
+                    "content": (
+                        m.content[:300]
+                        if isinstance(m.content, str)
+                        else repr(m.content)[:300]
+                    ),
+                }
+                for m in (v or [])
+            ]
+        elif k == "retrieved_docs":
+            out[k] = [
+                {"content": d.page_content[:300], "metadata": d.metadata}
+                for d in (v or [])
+            ]
+        else:
+            out[k] = v
+    return out
+
+
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
 
 
 # ── State ─────────────────────────────────────────────────────────────────────
@@ -40,6 +77,7 @@ class RAGState(MessagesState):
     answer: str | None
     is_relevant: bool | None
     rewrite_count: int
+    citations: list[str] | None   # source titles referenced in the last answer
 
 
 # ── Router ────────────────────────────────────────────────────────────────────
@@ -71,6 +109,7 @@ ROUTER_PROMPT = ChatPromptTemplate.from_messages([
 router_chain = ROUTER_PROMPT | llm.with_structured_output(RouterDecision)
 
 
+@traceable(name="Router")
 def router_node(state: RAGState) -> dict:
     query = state["messages"][-1].content
     decision: RouterDecision = router_chain.invoke({"query": query})
@@ -139,7 +178,7 @@ def web_search(
 # ── Retrieval agent singletons ────────────────────────────────────────────────
 
 RETRIEVAL_TOOLS = [retrieve_from_vectorstore, web_search]
-retrieval_llm = llm.bind_tools(RETRIEVAL_TOOLS, parallel_tool_calls=False)
+retrieval_llm = llm.bind_tools(RETRIEVAL_TOOLS)
 base_tool_node = ToolNode(RETRIEVAL_TOOLS)
 
 RETRIEVE_SYSTEM = (
@@ -185,6 +224,7 @@ QUERY_REWRITE_SYSTEM = (
 
 # ── Nodes ─────────────────────────────────────────────────────────────────────
 
+@traceable(name="Agent")
 def agent_node(state: RAGState) -> dict:
     current_attempts = state.get("retrieval_attempts", 0)
     # Once at the cap, use plain LLM so the agent cannot emit more tool calls.
@@ -200,6 +240,7 @@ def agent_node(state: RAGState) -> dict:
     return updates
 
 
+@traceable(name="RelevancyCheck")
 def relevancy_check_node(state: RAGState) -> dict:
     query = state["query"]
     docs = state.get("retrieved_docs") or []
@@ -217,6 +258,7 @@ def relevancy_check_node(state: RAGState) -> dict:
     return {"is_relevant": decision.is_relevant}
 
 
+@traceable(name="QueryRewrite")
 def query_rewrite_node(state: RAGState) -> dict:
     original_query = state["query"]
     rewrite_count = state.get("rewrite_count", 0)
@@ -251,6 +293,7 @@ CLAIM_ANALYSIS_PROMPT = (
 verification_llm = llm.with_structured_output(ClaimVerificationResult)
 
 
+@traceable(name="VerifyClaim")
 def verify_claim_node(state: RAGState) -> dict:
     claim = state["messages"][-1].content
     tavily_client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
@@ -303,6 +346,7 @@ def verify_claim_node(state: RAGState) -> dict:
     }
 
 
+@traceable(name="GenerateAnswer")
 def generate_answer_node(state: RAGState) -> dict:
     route = state.get("route")
     query = state["query"]
@@ -314,14 +358,49 @@ def generate_answer_node(state: RAGState) -> dict:
                 "to answer your question. You may want to rephrase your question "
                 "or upload additional papers."
             )
+            return {"answer": answer, "messages": [AIMessage(content=answer)], "citations": []}
         else:
             docs = state.get("retrieved_docs") or []
             if not docs:
                 answer = "I don't know the answer."
-            else:
-                context = "\n\n---\n\n".join(doc.page_content for doc in docs)
-                prompt = f"Answer the question using this context:\n\n{context}\n\nQuestion: {query}"
-                answer = llm.invoke([{"role": "user", "content": prompt}]).content
+                return {"answer": answer, "messages": [AIMessage(content=answer)], "citations": []}
+
+            # Number each chunk by its source title for inline citation.
+            # Multiple chunks from the same paper share one citation number.
+            seen_titles: dict[str, int] = {}
+            labeled_chunks: list[str] = []
+            for doc in docs:
+                title = doc.metadata.get("title") or "Unknown Source"
+                if title not in seen_titles:
+                    seen_titles[title] = len(seen_titles) + 1
+                idx = seen_titles[title]
+                labeled_chunks.append(f"[{idx}] {title}:\n{doc.page_content}")
+
+            context = "\n\n---\n\n".join(labeled_chunks)
+            source_list = "\n".join(
+                f"[{num}] {title}"
+                for title, num in sorted(seen_titles.items(), key=lambda x: x[1])
+            )
+            prompt = (
+                f"Answer the question using the numbered source passages below.\n"
+                f"When citing a fact, reference the source inline using its number, "
+                f"e.g. 'The model uses attention [1] to ...' or 'As shown in [2], ...'.\n"
+                f"End your answer with a '**Sources:**' section listing only the "
+                f"sources you actually cited.\n\n"
+                f"Sources:\n{context}\n\n"
+                f"Question: {query}"
+            )
+            answer = llm.invoke([{"role": "user", "content": prompt}]).content
+
+            # Ensure the sources section is present even if the LLM omits it.
+            if "**Sources:**" not in answer:
+                answer += f"\n\n**Sources:**\n{source_list}"
+
+            return {
+                "answer": answer,
+                "messages": [AIMessage(content=answer)],
+                "citations": list(seen_titles.keys()),
+            }
 
     elif route == "verify_claim":
         verdict = state.get("claim_verdict", "")
@@ -353,7 +432,8 @@ def generate_answer_node(state: RAGState) -> dict:
         prompt = f"Answer from your knowledge.\n\nQuestion: {query}"
         answer = llm.invoke([{"role": "user", "content": prompt}]).content
 
-    return {"answer": answer, "messages": [AIMessage(content=answer)]}
+    # verify_claim and direct_answer routes have no source citations
+    return {"answer": answer, "messages": [AIMessage(content=answer)], "citations": []}
 
 
 # ── Graph ─────────────────────────────────────────────────────────────────────

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Papeer — Research Paper Assistant</title>
+  <meta name="description" content="Agentic RAG for exploring and verifying academic research papers with hybrid search, HyDE retrieval, and claim verification." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ──────────────────────────────────────────────────────── */
+    :root {
+      --bg:        #0b0b12;
+      --bg-side:   #0f0f18;
+      --bg-card:   rgba(255,255,255,0.04);
+      --bg-hover:  rgba(255,255,255,0.07);
+      --accent:    #7c3aed;
+      --accent-lt: #a78bfa;
+      --accent-glow: rgba(124,58,237,0.25);
+      --txt:       #e2e8f0;
+      --txt-2:     #94a3b8;
+      --txt-3:     #475569;
+      --border:    rgba(255,255,255,0.08);
+      --border-a:  rgba(124,58,237,0.4);
+      --success:   #10b981;
+      --error:     #f87171;
+      --warn:      #fbbf24;
+      --radius:    10px;
+      --shadow:    0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    /* ── Reset ──────────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      display: flex;
+      font-size: 14px;
+    }
+    button, input, textarea, select { font: inherit; }
+    a { color: var(--accent-lt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Sidebar ────────────────────────────────────────────────────────────── */
+    .sidebar {
+      width: 272px;
+      min-width: 272px;
+      background: var(--bg-side);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-head {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; }
+    .logo-mark {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+    .logo-name {
+      font-size: 17px; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-lt), #60a5fa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-tag { font-size: 10px; color: var(--txt-3); font-weight: 400; }
+
+    .btn-new {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.18s, box-shadow 0.18s, transform 0.1s;
+    }
+    .btn-new:hover  { background: var(--accent-lt); box-shadow: 0 0 16px var(--accent-glow); }
+    .btn-new:active { transform: scale(0.97); }
+
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sidebar-body::-webkit-scrollbar { width: 4px; }
+    .sidebar-body::-webkit-scrollbar-thumb { background: var(--txt-3); border-radius: 4px; }
+
+    .sidebar-section { padding: 0 14px; }
+    .sec-label {
+      font-size: 10.5px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em;
+      color: var(--txt-3);
+      margin-bottom: 7px;
+    }
+
+    /* ── Session list ───────────────────────────────────────────────────────── */
+    .session-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--txt-2);
+      font-size: 13px;
+      transition: background 0.15s, color 0.15s;
+      margin-bottom: 2px;
+      overflow: hidden;
+    }
+    .session-item:hover { background: var(--bg-hover); color: var(--txt); }
+    .session-item.active {
+      background: var(--accent-glow);
+      color: #fff;
+      border: 1px solid var(--border-a);
+    }
+    .session-icon { font-size: 13px; flex-shrink: 0; }
+    .session-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+
+    /* ── Tabs ───────────────────────────────────────────────────────────────── */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .tab {
+      flex: 1; padding: 7px 4px;
+      text-align: center; font-size: 12px; font-weight: 500;
+      color: var(--txt-3);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab.active { color: var(--accent-lt); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Form elements ──────────────────────────────────────────────────────── */
+    .form-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--txt);
+      font-size: 12.5px;
+      outline: none;
+      margin-bottom: 7px;
+      resize: none;
+      transition: border-color 0.18s;
+    }
+    .form-input:focus { border-color: var(--border-a); }
+    .form-input::placeholder { color: var(--txt-3); }
+
+    .drop-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+      margin-bottom: 7px;
+      color: var(--txt-3);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .drop-zone:hover, .drop-zone.drag { border-color: var(--accent); background: var(--accent-glow); color: var(--txt-2); }
+    .drop-zone span { display: block; font-size: 20px; margin-bottom: 4px; }
+
+    .btn-up {
+      width: 100%;
+      padding: 8px;
+      background: rgba(124,58,237,0.18);
+      border: 1px solid var(--border-a);
+      border-radius: 7px;
+      color: var(--accent-lt);
+      font-size: 12.5px; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .btn-up:hover { background: rgba(124,58,237,0.32); }
+    .btn-up:disabled { opacity: .45; cursor: not-allowed; }
+
+    .status {
+      font-size: 11.5px;
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 5px;
+    }
+    .status.ok  { background: rgba(16,185,129,.12); color: var(--success); }
+    .status.err { background: rgba(248,113,113,.12); color: var(--error); }
+    .status.inf { background: var(--bg-card); color: var(--txt-2); }
+
+    /* ── Paper list ─────────────────────────────────────────────────────────── */
+    .paper-item {
+      font-size: 12px;
+      padding: 6px 8px;
+      background: var(--bg-card);
+      border-radius: 5px;
+      margin-bottom: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--txt-2);
+    }
+    .paper-item::before { content: '📄  '; }
+
+    /* ── Main layout ────────────────────────────────────────────────────────── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    .chat-header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-side);
+      flex-shrink: 0;
+    }
+    .chat-header h2 { font-size: 15px; font-weight: 600; }
+    .chat-header .sub { font-size: 11.5px; color: var(--txt-3); margin-top: 2px; }
+
+    /* ── Messages ───────────────────────────────────────────────────────────── */
+    #chat-messages {
+      flex: 1; overflow-y: auto;
+      padding: 28px 32px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    #chat-messages::-webkit-scrollbar { width: 5px; }
+    #chat-messages::-webkit-scrollbar-thumb { background: var(--txt-3); border-radius: 5px; }
+
+    .msg-group { display: flex; flex-direction: column; gap: 5px; }
+
+    .msg-role {
+      font-size: 10.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .06em;
+      padding: 0 4px;
+    }
+    .msg-role.user      { color: var(--accent-lt); text-align: right; }
+    .msg-role.assistant { color: var(--txt-3); }
+
+    .bubble {
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.72;
+      max-width: 82%;
+    }
+    .bubble.user {
+      background: rgba(124,58,237,0.12);
+      border: 1px solid var(--border-a);
+      margin-left: auto;
+      border-radius: 12px 3px 12px 12px;
+      white-space: pre-wrap;
+    }
+    .bubble.assistant {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 3px 12px 12px 12px;
+    }
+    .bubble.btw {
+      background: rgba(251,191,36,.06);
+      border: 1px solid rgba(251,191,36,.2);
+      border-radius: 3px 12px 12px 12px;
+    }
+
+    /* Streaming cursor */
+    .cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--accent-lt);
+      margin-left: 2px; vertical-align: text-bottom;
+      animation: blink .85s step-start infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Citation badge */
+    .cite {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px;
+      background: var(--accent); color: #fff;
+      font-size: 10px; font-weight: 700;
+      border-radius: 4px;
+      margin: 0 2px; padding: 0 3px;
+      vertical-align: middle;
+      cursor: help;
+    }
+
+    /* BTW badge */
+    .btw-badge {
+      font-size: 10px;
+      background: rgba(251,191,36,.14);
+      color: var(--warn);
+      padding: 2px 6px; border-radius: 4px;
+      margin-left: 8px; font-weight: 500;
+    }
+
+    /* State inspector */
+    .inspector { margin-top: 10px; }
+    .inspector summary {
+      font-size: 11px; color: var(--txt-3);
+      cursor: pointer; padding: 3px 5px;
+      border-radius: 4px; display: inline-flex; align-items: center; gap: 5px;
+      transition: color .15s;
+    }
+    .inspector summary:hover { color: var(--txt-2); }
+    .inspector pre {
+      margin-top: 8px; padding: 12px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 10.5px;
+      overflow-x: auto;
+      color: var(--txt-2);
+      white-space: pre; word-break: normal;
+      max-height: 320px;
+    }
+
+    /* Welcome screen */
+    .welcome {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; gap: 14px; padding: 48px 32px;
+      color: var(--txt-3);
+    }
+    .welcome-icon { font-size: 56px; opacity: .65; }
+    .welcome h3 { font-size: 21px; color: var(--txt-2); font-weight: 600; }
+    .welcome p { font-size: 13.5px; max-width: 380px; line-height: 1.65; }
+    .welcome code {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1px 5px; border-radius: 4px;
+      font-size: 12.5px; color: var(--accent-lt);
+    }
+    .pill-list { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .pill {
+      font-size: 11.5px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 4px 12px; color: var(--txt-2);
+    }
+
+    /* ── Input bar ──────────────────────────────────────────────────────────── */
+    .chat-bar {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-side);
+      display: flex; gap: 10px; align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 11px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--txt);
+      font-size: 14px;
+      resize: none; outline: none;
+      min-height: 46px; max-height: 200px;
+      line-height: 1.55;
+      transition: border-color .18s;
+      overflow-y: auto;
+    }
+    .chat-input:focus { border-color: var(--border-a); }
+    .chat-input::placeholder { color: var(--txt-3); }
+
+    .btn-send {
+      padding: 0 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none; border-radius: 12px;
+      cursor: pointer;
+      font-size: 17px;
+      height: 46px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background .18s, transform .1s, box-shadow .18s;
+    }
+    .btn-send:hover  { background: var(--accent-lt); box-shadow: 0 0 16px var(--accent-glow); }
+    .btn-send:active { transform: scale(0.95); }
+    .btn-send:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* Spinner */
+    .spin {
+      display: inline-block;
+      width: 13px; height: 13px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent-lt);
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Markdown ───────────────────────────────────────────────────────────── */
+    .bubble strong { font-weight: 600; }
+    .bubble em { font-style: italic; color: var(--txt-2); }
+    .bubble h3, .bubble h4 { font-size: 1em; margin: 12px 0 5px; font-weight: 600; }
+    .bubble code {
+      font-family: 'Fira Code','Cascadia Code',monospace;
+      background: rgba(0,0,0,.28);
+      padding: 1px 5px; border-radius: 3px;
+      font-size: .88em;
+    }
+    .bubble pre code { display: block; padding: 10px; font-size: .82em; overflow-x: auto; }
+    .bubble blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      color: var(--txt-2);
+      margin: 8px 0;
+    }
+    .bubble ul, .bubble ol { padding-left: 22px; }
+    .bubble li { margin-bottom: 4px; }
+    .bubble table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+    .bubble th, .bubble td { padding: 6px 10px; border: 1px solid var(--border); text-align: left; }
+    .bubble th { background: rgba(255,255,255,.05); font-weight: 600; }
+    .bubble hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+    .bubble p { margin-bottom: 8px; }
+    .bubble p:last-child { margin-bottom: 0; }
+    .bubble a { color: var(--accent-lt); }
+  </style>
+</head>
+<body>
+
+<!-- ── Sidebar ───────────────────────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-head">
+    <div class="logo">
+      <div class="logo-mark">📚</div>
+      <div>
+        <div class="logo-name">Papeer</div>
+        <div class="logo-tag">Research Paper Assistant</div>
+      </div>
+    </div>
+    <button class="btn-new" onclick="createSession()">＋ New Chat</button>
+  </div>
+
+  <div class="sidebar-body">
+    <!-- Sessions -->
+    <div class="sidebar-section">
+      <div class="sec-label">💬 Chats</div>
+      <div id="session-list"></div>
+    </div>
+
+    <!-- Document upload -->
+    <div class="sidebar-section">
+      <div class="sec-label">📄 Add Documents</div>
+
+      <div class="tabs" id="upload-tabs">
+        <div class="tab active" data-tab="file" onclick="switchTab('file')">File</div>
+        <div class="tab"        data-tab="url"  onclick="switchTab('url')">URL</div>
+        <div class="tab"        data-tab="arxiv"onclick="switchTab('arxiv')">ArXiv</div>
+      </div>
+
+      <!-- File -->
+      <div class="tab-panel active" id="tab-file">
+        <input type="file" id="file-input" accept=".pdf,.txt,.md,.markdown" multiple
+               style="display:none" onchange="onFileSelect(this)" />
+        <div class="drop-zone" id="drop-zone"
+             onclick="document.getElementById('file-input').click()"
+             ondragover="e=>{e.preventDefault();e.currentTarget.classList.add('drag')}"
+             ondragleave="e=>e.currentTarget.classList.remove('drag')"
+             ondrop="onDrop(event)">
+          <span>⬆</span>Drop PDFs / click to browse<br>
+          <small style="font-size:10.5px;color:var(--txt-3)">PDF · TXT · Markdown</small>
+        </div>
+        <div id="file-names" style="margin-bottom:7px"></div>
+        <button class="btn-up" id="btn-upload" onclick="uploadFiles()">Add Files</button>
+      </div>
+
+      <!-- URL -->
+      <div class="tab-panel" id="tab-url">
+        <textarea class="form-input" id="url-input" rows="3"
+                  placeholder="https://arxiv.org/abs/...&#10;One URL per line"></textarea>
+        <button class="btn-up" onclick="uploadUrls()">Load URLs</button>
+      </div>
+
+      <!-- ArXiv -->
+      <div class="tab-panel" id="tab-arxiv">
+        <input class="form-input" type="text" id="arxiv-input"
+               placeholder="2303.08774  or  paper title"
+               onkeydown="if(event.key==='Enter')uploadArxiv()" />
+        <button class="btn-up" onclick="uploadArxiv()">Load from ArXiv</button>
+      </div>
+
+      <div id="upload-status"></div>
+    </div>
+
+    <!-- Loaded papers -->
+    <div class="sidebar-section">
+      <div class="sec-label">📚 Loaded Papers</div>
+      <div id="paper-list">
+        <div class="paper-item" style="color:var(--txt-3);background:none;padding-left:0">No papers yet</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main ──────────────────────────────────────────────────────────────────── -->
+<main class="main">
+  <div class="chat-header">
+    <h2 id="session-name">Papeer</h2>
+    <div class="sub">Ask questions · Verify claims · Search the web with /btw</div>
+  </div>
+
+  <div id="chat-messages">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">🔬</div>
+      <h3>Ready to explore your research</h3>
+      <p>Upload papers in the sidebar, then start chatting. Use <code>/btw &lt;question&gt;</code> for off-topic lookups that won't be saved to session history.</p>
+      <div class="pill-list">
+        <span class="pill">📄 PDF · URL · ArXiv</span>
+        <span class="pill">🔗 Inline citations</span>
+        <span class="pill">🌐 Claim verification</span>
+        <span class="pill">⚡ Streaming answers</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-bar">
+    <textarea id="chat-input" class="chat-input" rows="1"
+              placeholder="Ask about your papers… or /btw What is attention?"
+              onkeydown="onInputKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="btn-send" class="btn-send" onclick="handleSend()">➤</button>
+  </div>
+</main>
+
+<script>
+/* ── State ──────────────────────────────────────────────────────────────────── */
+let sessions     = {};           // { id: sessionObj }
+let activeId     = null;
+let isStreaming  = false;
+let msgCount     = 0;            // messages sent in current session
+let selectedFiles= [];
+
+/* ── Init ───────────────────────────────────────────────────────────────────── */
+async function init() {
+  await loadSessions();
+  const ids = Object.keys(sessions);
+  if (ids.length === 0) {
+    await createSession();
+  } else {
+    const latest = Object.values(sessions).sort((a,b)=>b.created_at.localeCompare(a.created_at))[0];
+    await switchSession(latest.id);
+  }
+}
+
+/* ── Sessions ───────────────────────────────────────────────────────────────── */
+async function loadSessions() {
+  const data = await api('/api/sessions');
+  sessions = {};
+  data.forEach(s => sessions[s.id] = s);
+  renderSessions();
+}
+
+async function createSession() {
+  const s = await api('/api/sessions', 'POST');
+  sessions[s.id] = s;
+  renderSessions();
+  await switchSession(s.id);
+}
+
+async function switchSession(id) {
+  activeId = id;
+  msgCount = 0;
+  renderSessions();
+  document.getElementById('session-name').textContent = sessions[id]?.name ?? 'Papeer';
+
+  const msgs = document.getElementById('chat-messages');
+  msgs.innerHTML = '';
+
+  const history = await api(`/api/sessions/${id}/history`).catch(() => []);
+  if (history.length === 0) {
+    msgs.innerHTML = `<div class="welcome" id="welcome">
+      <div class="welcome-icon">📖</div>
+      <h3>Start your research session</h3>
+      <p>Upload papers on the left, then ask away.</p>
+    </div>`;
+  } else {
+    history.forEach(m => {
+      if (m.role === 'user') appendUser(m.content);
+      else appendAssistant(m.content);
+    });
+    scrollBottom();
+  }
+
+  await loadPapers();
+}
+
+function renderSessions() {
+  const list   = document.getElementById('session-list');
+  const sorted = Object.values(sessions).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+  list.innerHTML = sorted.map(s => `
+    <div class="session-item ${s.id===activeId?'active':''}" onclick="switchSession('${esc(s.id)}')">
+      <span class="session-icon">💬</span>
+      <span class="session-name">${esc(s.name)}</span>
+    </div>`).join('');
+}
+
+/* ── Papers ─────────────────────────────────────────────────────────────────── */
+async function loadPapers() {
+  if (!activeId) return;
+  const papers = await api(`/api/sessions/${activeId}/papers`).catch(()=>[]);
+  const el = document.getElementById('paper-list');
+  if (!papers.length) {
+    el.innerHTML = '<div class="paper-item" style="color:var(--txt-3);background:none;padding-left:0">No papers yet</div>';
+  } else {
+    el.innerHTML = papers.map(p=>`<div class="paper-item">${esc(p)}</div>`).join('');
+  }
+}
+
+function onFileSelect(input) {
+  selectedFiles = Array.from(input.files);
+  const el = document.getElementById('file-names');
+  el.innerHTML = selectedFiles.map(f=>`<div style="font-size:11.5px;color:var(--txt-2);margin-bottom:2px">📄 ${esc(f.name)}</div>`).join('');
+}
+
+function onDrop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag');
+  selectedFiles = Array.from(e.dataTransfer.files).filter(f => /\.(pdf|txt|md|markdown)$/i.test(f.name));
+  const el = document.getElementById('file-names');
+  el.innerHTML = selectedFiles.map(f=>`<div style="font-size:11.5px;color:var(--txt-2);margin-bottom:2px">📄 ${esc(f.name)}</div>`).join('');
+}
+
+async function uploadFiles() {
+  if (!activeId || !selectedFiles.length) return;
+  const btn = document.getElementById('btn-upload');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  for (const f of selectedFiles) {
+    const fd = new FormData();
+    fd.append('source_type','file'); fd.append('file', f);
+    const res = await fetch(`/api/sessions/${activeId}/papers`,{method:'POST',body:fd});
+    const d   = await res.json();
+    showStatus(res.ok ? `✅ ${d.title}` : `❌ ${d.detail}`, res.ok?'ok':'err');
+  }
+  selectedFiles = [];
+  document.getElementById('file-names').innerHTML = '';
+  document.getElementById('file-input').value = '';
+  btn.disabled = false; btn.textContent = 'Add Files';
+  await loadPapers();
+}
+
+async function uploadUrls() {
+  if (!activeId) return;
+  const raw  = document.getElementById('url-input').value.trim();
+  const urls = raw.split('\n').map(u=>u.trim()).filter(Boolean);
+  if (!urls.length) return;
+  showStatus('<span class="spin"></span> Loading…', 'inf');
+  for (const u of urls) {
+    const fd = new FormData();
+    fd.append('source_type','url'); fd.append('url', u);
+    const res = await fetch(`/api/sessions/${activeId}/papers`,{method:'POST',body:fd});
+    const d   = await res.json();
+    showStatus(res.ok ? `✅ ${d.title}` : `❌ ${d.detail}`, res.ok?'ok':'err');
+  }
+  document.getElementById('url-input').value = '';
+  await loadPapers();
+}
+
+async function uploadArxiv() {
+  if (!activeId) return;
+  const q = document.getElementById('arxiv-input').value.trim();
+  if (!q) return;
+  showStatus('<span class="spin"></span> Fetching from ArXiv…', 'inf');
+  const fd = new FormData();
+  fd.append('source_type','arxiv'); fd.append('arxiv_query', q);
+  const res = await fetch(`/api/sessions/${activeId}/papers`,{method:'POST',body:fd});
+  const d   = await res.json();
+  showStatus(res.ok ? `✅ ${d.title}` : `❌ ${d.detail}`, res.ok?'ok':'err');
+  document.getElementById('arxiv-input').value = '';
+  await loadPapers();
+}
+
+/* ── Chat ───────────────────────────────────────────────────────────────────── */
+function onInputKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+}
+
+async function handleSend() {
+  if (isStreaming || !activeId) return;
+  const input = document.getElementById('chat-input');
+  const text  = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  autoResize(input);
+
+  if (/^\/btw\s+/i.test(text)) {
+    await sendBtw(text.replace(/^\/btw\s+/i,''));
+  } else {
+    await sendChat(text);
+  }
+}
+
+async function sendChat(text) {
+  isStreaming = true;
+  document.getElementById('btn-send').disabled = true;
+  document.getElementById('welcome')?.remove();
+
+  const isFirst = msgCount === 0;
+  msgCount++;
+
+  appendUser(text);
+  const { bubble, inspector } = appendAssistant('', false, true);
+
+  const res = await fetch(`/api/sessions/${activeId}/chat`, {
+    method : 'POST',
+    headers: {'Content-Type':'application/json'},
+    body   : JSON.stringify({ message: text, is_first_message: isFirst }),
+  });
+
+  await streamSSE(res, {
+    token: c => {
+      bubble.innerHTML = renderMD(bubble._raw = (bubble._raw||'') + c) + '<span class="cursor"></span>';
+      scrollBottom();
+    },
+    session_name: d => {
+      sessions[activeId].name = d.name;
+      document.getElementById('session-name').textContent = d.name;
+      renderSessions();
+    },
+    done: d => {
+      bubble.innerHTML = renderMD(d.answer || bubble._raw || '');
+      if (inspector) inspector.querySelector('pre').textContent = JSON.stringify(d.state, null, 2);
+    },
+    error: d => {
+      bubble.innerHTML = `<span style="color:var(--error)">⚠ ${esc(d.message)}</span>`;
+    },
+  });
+
+  scrollBottom();
+  isStreaming = false;
+  document.getElementById('btn-send').disabled = false;
+}
+
+async function sendBtw(query) {
+  isStreaming = true;
+  document.getElementById('btn-send').disabled = true;
+  document.getElementById('welcome')?.remove();
+
+  appendUser('/btw ' + query, true);
+  const { bubble } = appendAssistant('', true, true);
+
+  const res = await fetch('/api/btw', {
+    method : 'POST',
+    headers: {'Content-Type':'application/json'},
+    body   : JSON.stringify({ query }),
+  });
+
+  await streamSSE(res, {
+    token: c => {
+      bubble.innerHTML = renderMD(bubble._raw = (bubble._raw||'') + c) + '<span class="cursor"></span>';
+      scrollBottom();
+    },
+  });
+  bubble.innerHTML = renderMD(bubble._raw || '');
+
+  scrollBottom();
+  isStreaming = false;
+  document.getElementById('btn-send').disabled = false;
+}
+
+/* ── SSE helper ─────────────────────────────────────────────────────────────── */
+async function streamSSE(res, handlers) {
+  const reader  = res.body.getReader();
+  const decoder = new TextDecoder();
+  let   buffer  = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const parts = buffer.split('\n\n');
+    buffer = parts.pop();
+    for (const part of parts) {
+      if (!part.startsWith('data: ')) continue;
+      try {
+        const payload = JSON.parse(part.slice(6));
+        handlers[payload.type]?.(payload);
+      } catch {}
+    }
+  }
+}
+
+/* ── DOM helpers ────────────────────────────────────────────────────────────── */
+function appendUser(text, isBtw=false) {
+  const msgs = document.getElementById('chat-messages');
+  const g    = document.createElement('div');
+  g.className = 'msg-group';
+  g.innerHTML = `
+    <div class="msg-role user">You${isBtw?'<span class="btw-badge">side channel</span>':''}</div>
+    <div class="bubble user">${esc(text)}</div>`;
+  msgs.appendChild(g);
+  scrollBottom();
+}
+
+function appendAssistant(text, isBtw=false, streaming=false) {
+  const msgs = document.getElementById('chat-messages');
+  const g    = document.createElement('div');
+  g.className = 'msg-group';
+
+  const bubble = document.createElement('div');
+  bubble.className = `bubble ${isBtw?'btw':'assistant'}`;
+  bubble._raw = text;
+  bubble.innerHTML = streaming ? '<span class="cursor"></span>' : renderMD(text);
+
+  let inspector = null;
+  if (!isBtw) {
+    inspector = document.createElement('details');
+    inspector.className = 'inspector';
+    inspector.innerHTML = '<summary>📊 Graph state</summary><pre>{}</pre>';
+  }
+
+  g.innerHTML = `<div class="msg-role assistant">Papeer${isBtw?'<span class="btw-badge">/btw — not saved</span>':''}</div>`;
+  g.appendChild(bubble);
+  if (inspector) g.appendChild(inspector);
+  msgs.appendChild(g);
+  scrollBottom();
+  return { bubble, inspector };
+}
+
+function scrollBottom() {
+  const el = document.getElementById('chat-messages');
+  el.scrollTop = el.scrollHeight;
+}
+
+/* ── Markdown renderer ──────────────────────────────────────────────────────── */
+function renderMD(raw) {
+  if (!raw) return '';
+  let s = raw;
+
+  // Citation badges [1] → <span class="cite">1</span>
+  s = s.replace(/\[(\d+)\]/g, '<span class="cite" title="Source $1">$1</span>');
+
+  // Code blocks
+  s = s.replace(/```[\w]*\n?([\s\S]*?)```/g, (_,c)=>`<pre><code>${escCode(c.trim())}</code></pre>`);
+
+  // Inline code
+  s = s.replace(/`([^`\n]+)`/g, (_,c)=>`<code>${escCode(c)}</code>`);
+
+  // Headings
+  s = s.replace(/^#{4}\s+(.+)$/gm,'<h4>$1</h4>');
+  s = s.replace(/^#{3}\s+(.+)$/gm,'<h3>$1</h3>');
+  s = s.replace(/^#{2}\s+(.+)$/gm,'<h3>$1</h3>');
+
+  // Bold / italic
+  s = s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s = s.replace(/\*([^*]+)\*/g,'<em>$1</em>');
+
+  // Blockquote
+  s = s.replace(/^>\s?(.+)$/gm,'<blockquote>$1</blockquote>');
+
+  // Links
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+  // HR
+  s = s.replace(/^---+$/gm,'<hr>');
+
+  // Lists (unordered)
+  s = s.replace(/(^[-*]\s.+(\n|$))+/gm, block => {
+    const items = block.trim().split('\n').map(l=>`<li>${l.replace(/^[-*]\s/,'')}</li>`).join('');
+    return `<ul>${items}</ul>`;
+  });
+
+  // Lists (ordered)
+  s = s.replace(/(^\d+\.\s.+(\n|$))+/gm, block => {
+    const items = block.trim().split('\n').map(l=>`<li>${l.replace(/^\d+\.\s/,'')}</li>`).join('');
+    return `<ol>${items}</ol>`;
+  });
+
+  // Paragraphs
+  s = s.split(/\n{2,}/).map(para => {
+    para = para.trim();
+    if (!para) return '';
+    if (/^<(h[2-4]|ul|ol|blockquote|pre|hr)/.test(para)) return para;
+    return `<p>${para.replace(/\n/g,'<br>')}</p>`;
+  }).join('\n');
+
+  return s;
+}
+
+/* ── UI helpers ─────────────────────────────────────────────────────────────── */
+function switchTab(name) {
+  document.querySelectorAll('#upload-tabs .tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.tab === name));
+  ['file','url','arxiv'].forEach(n =>
+    document.getElementById(`tab-${n}`).classList.toggle('active', n === name));
+}
+
+function showStatus(html, type, duration=4000) {
+  const el = document.getElementById('upload-status');
+  el.innerHTML = `<div class="status ${type}">${html}</div>`;
+  if (duration > 0) setTimeout(()=>el.innerHTML='', duration);
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 200) + 'px';
+}
+
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = String(s ?? '');
+  return d.innerHTML;
+}
+
+function escCode(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ── API helper ─────────────────────────────────────────────────────────────── */
+async function api(url, method='GET', body=null) {
+  const opts = { method, headers: {} };
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  const res = await fetch(url, opts);
+  if (!res.ok) throw new Error(`${method} ${url} → ${res.status}`);
+  return res.json();
+}
+
+/* ── Boot ───────────────────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
